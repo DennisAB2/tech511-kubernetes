@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sparta-node-deployment
+  labels:
+    app: sparta-node
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: sparta-node
+  template:
+    metadata:
+      labels:
+        app: sparta-node
+    spec:
+      containers:
+        - name: sparta-node
+          image: dennisab2/sparta-node-app:v1
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+

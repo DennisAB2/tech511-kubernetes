@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sparta-node-deployment
+  labels:
+    app: sparta-node
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: sparta-node
+  template:
+    metadata:
+      labels:
+        app: sparta-node
+    spec:
+      containers:
+        - name: sparta-node
+          image: dennisab2/sparta-node-app:v1
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DB_HOST
+              value: mongodb://mongo-service:27017/posts
